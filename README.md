@@ -50,6 +50,13 @@ cocut-cli mcp --compact-tools
 cocut-cli mcp --http 127.0.0.1:18770
 ```
 
-## License
+## License & Legal
 
-Dual-licensed under `MIT OR Apache-2.0`.
+Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE).
+
+- [LICENSE-MIT](LICENSE-MIT)
+- [LICENSE-APACHE](LICENSE-APACHE)
+- [NOTICE](NOTICE)
+- [ATTRIBUTION.md](ATTRIBUTION.md)
+- [DISCLAIMER.md](DISCLAIMER.md)
+- [SECURITY.md](SECURITY.md)
