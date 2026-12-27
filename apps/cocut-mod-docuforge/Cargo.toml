@@ -1,0 +1,19 @@
+[package]
+name = "cocut-mod-docuforge"
+description = "CoCut standalone DocuForge documentary studio sidecar binary (JSON-line stdio IPC worker)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "cocut-mod-docuforge"
+path = "src/main.rs"
+
+[dependencies]
+cocut-docuforge = { path = "../../studios/docuforge" }
+cocut-mods = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,40 @@
+[package]
+name = "cocut-cli"
+description = "CoCut headless CLI and MCP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "cocut-cli"
+path = "src/main.rs"
+
+[features]
+# Speech-to-text is on in release builds, as in the desktop app (G19).
+default = ["whisper"]
+# Speech-to-text (Text panel ▸ Transcribe) with Whisper on the CPU, and model downloads.
+whisper = ["cocut-engine/whisper", "cocut-engine/speech-download"]
+
+[dependencies]
+cocut-engine = { workspace = true }
+cocut-export = { workspace = true }
+cocut-project = { workspace = true }
+cocut-render = { workspace = true }
+cocut-time = { workspace = true }
+cocut-gpu = { workspace = true }
+cocut-media = { workspace = true }
+cocut-codecs = { workspace = true }
+cocut-platform = { workspace = true }
+craft-media = { workspace = true, features = ["mpegts", "mxf", "ogg"] }
+cocut-automation = { workspace = true }
+serde_json = { workspace = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+# tells two paths to one lock file apart from two lock files (device and inode, volume and file index)
+same-file = "1.0.6"
+
+[dev-dependencies]
+cocut-testkit = { workspace = true }
+tempfile = "3"

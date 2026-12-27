@@ -1,0 +1,18 @@
+[package]
+name = "cocut-perf"
+description = "Weak-laptop performance engine: dirty tile compositing, disk-backed tile paging, mipmap pyramids, scratch arenas, 4K transfer LUTs, frame deadlines, and idle studio unloading"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+crc32fast = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

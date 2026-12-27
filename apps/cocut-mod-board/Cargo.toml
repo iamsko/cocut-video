@@ -1,0 +1,19 @@
+[package]
+name = "cocut-mod-board"
+description = "CoCut standalone Storyboard studio sidecar binary (JSON-line stdio IPC worker)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "cocut-mod-board"
+path = "src/main.rs"
+
+[dependencies]
+cocut-mods = { workspace = true }
+cocut-storyboard = { path = "../../studios/storyboard" }
+serde_json = { workspace = true }

@@ -1,0 +1,2 @@
+The CoCut app icon is original artwork made for this project and is released under the same
+licence as the rest of the repository (MIT).

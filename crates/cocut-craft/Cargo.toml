@@ -1,0 +1,15 @@
+[package]
+name = "cocut-craft"
+description = "CoCut studio craft toolkit: tactile UI sound synthesis, creation timelapses, cinema camera rig, lighting desk, project health inspection, templates, wrap-up metrics, and workflow superpowers."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

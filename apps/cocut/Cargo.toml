@@ -1,0 +1,76 @@
+[package]
+name = "cocut"
+description = "CoCut Video desktop app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+default-run = "CoCut-Video"
+build = "build.rs"
+
+[[bin]]
+name = "CoCut-Video"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[features]
+# Speech-to-text is on in release builds (G19): the model itself is not bundled, it is
+# downloaded once after the user confirms (size, source and licence shown).
+default = ["whisper"]
+# Speech-to-text (Text panel ▸ Transcribe) with Whisper on the CPU, and model downloads.
+whisper = ["cocut-engine/whisper", "cocut-engine/speech-download"]
+# Natural Text to Speech voices (Kokoro-82M on the CPU, downloaded on first use).
+neural-voices = ["cocut-engine/neural-voices"]
+
+[dependencies]
+cocut-automation = { workspace = true }
+cocut-mods = { workspace = true }
+tokio = { version = "1", features = ["rt-multi-thread"] }
+# Agents in the open window: the agent link and the CoCut Launcher's switch (`automation-agents`).
+craft = { workspace = true, features = ["ui-app", "automation", "automation-agents", "control-protocol", "dialogs", "gpu-startup", "platform-clipboard-system", "font-catalog", "update", "nightly"] }
+cocut-engine = { workspace = true }
+# CoCut: live co-editing on top of the editor.
+cocut-collab = { path = "../../crates/cocut-collab" }
+cocut-export = { workspace = true }
+# The durable no-follow session record (nightly_session.rs).
+cocut-format = { workspace = true }
+cocut-project = { workspace = true }
+cocut-render = { workspace = true }
+cocut-time = { workspace = true }
+cocut-gpu = { workspace = true }
+cocut-ui-egui = { workspace = true }
+cocut-platform = { workspace = true }
+# process_identity.rs's identity error; the workspace's own thiserror.
+thiserror = { workspace = true }
+egui = { workspace = true }
+eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit", "clipboard", "wayland", "x11"] }
+serde_json = { workspace = true }
+log = { workspace = true }
+rfd = { workspace = true }
+cpal = { git = "https://github.com/storytold/cpal", rev = "46a1628163deed5c3304e042897cf061df6e6ab1" }
+chrono = { workspace = true, features = ["clock"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Files opened from Finder, and the Dock's Quit, arrive as Apple events.
+craft = { workspace = true, features = ["platform-apple-events"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSProcessInfo", "NSString", "NSArray"] }
+
+# Icon + VERSIONINFO for CoCut-Video.exe (build.rs); only needed when building on Windows.
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+sha2 = "0.10"
+semver = "1"
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+rustls-rustcrypto = "0.0.2-alpha"
+
+[target.'cfg(windows)'.dependencies]
+# process_identity.rs: the explicit AppUserModelID a nightly install needs for its own taskbar
+# identity, separate from stable (MIT).
+winsafe = { version = "0.0.29", features = ["user", "shell"] }
+
+# GhostBSD ships a PulseAudio server.
+[target.'cfg(target_os = "freebsd")'.dependencies]
+cpal = { git = "https://github.com/storytold/cpal", rev = "46a1628163deed5c3304e042897cf061df6e6ab1", features = ["pulseaudio"] }

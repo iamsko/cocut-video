@@ -1,0 +1,21 @@
+[package]
+name = "cocut-docuforge"
+description = "CoCut DocuForge — 10-in-1 documentary, investigative reconstruction, cinema data, parallax, 2D puppet rig, infinite zoom, history timeline, X-ray cutaway, physics, and story director studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cocut-mods = { workspace = true }
+egui = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[[test]]
+name = "docuforge_tests"
+path = "tests/docuforge_tests.rs"

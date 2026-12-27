@@ -1,0 +1,53 @@
+[package]
+name = "cocut-stress-tests"
+description = "Weak-laptop end-to-end performance and stress-test harness for CoCut Video"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+cocut-audio-dsp = { workspace = true }
+cocut-automation = { workspace = true }
+cocut-collab = { workspace = true }
+cocut-craft = { workspace = true }
+cocut-docuforge = { workspace = true }
+cocut-engine = { workspace = true }
+cocut-export = { workspace = true }
+cocut-format = { workspace = true }
+cocut-hollywood = { workspace = true }
+cocut-mods = { workspace = true }
+cocut-perf = { workspace = true }
+cocut-render = { workspace = true }
+cocut-scopes = { workspace = true }
+cocut-storyboard = { workspace = true }
+cocut-ui-egui = { workspace = true }
+egui = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-util", "net", "time"] }
+
+[[test]]
+name = "v1_1_mega_stress"
+path = "tests/v1_1_mega_stress.rs"
+
+[[test]]
+name = "v1_2_mcp3_stress"
+path = "tests/v1_2_mcp3_stress.rs"
+
+[[test]]
+name = "v1_3_mcp4_speed_stress"
+path = "tests/v1_3_mcp4_speed_stress.rs"
+
+[[test]]
+name = "v2_0_redesign_gpu_feather_stress"
+path = "tests/v2_0_redesign_gpu_feather_stress.rs"
+
+[[test]]
+name = "v3_0_hollywood_powers_stress"
+path = "tests/v3_0_hollywood_powers_stress.rs"

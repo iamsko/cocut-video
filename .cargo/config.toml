@@ -1,0 +1,29 @@
+[alias]
+xtask = "run --quiet --package xtask --"
+
+[build]
+# Keep pipelined compilation enabled so downstream crates start checking as soon as .rmeta is ready.
+pipelining = true
+
+[env]
+# Deep AST/layout types in the 5-studio UI need an enlarged compiler & test stack on Windows.
+# `force = false` lets CI or local developers override this value if needed.
+RUST_MIN_STACK = { value = "268435456", force = false }
+
+# ---------------------------------------------------------------------------
+# Fast Windows Linking (Optional Local Opt-In)
+# ---------------------------------------------------------------------------
+# Default Windows MSVC builds safely use Microsoft `link.exe` so builds never
+# fail on machines or CI runners without LLVM installed.
+#
+# GitHub Actions (`windows-latest`) automatically probes for `lld-link.exe` and
+# exports `CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=lld-link` when present.
+#
+# To opt in locally on Windows (cuts release/fast-release link times by 3-5x):
+#   1. Install LLVM (`winget install LLVM.LLVM`) and add `C:\Program Files\LLVM\bin` to PATH.
+#   2. Set in your shell (or uncomment the target block below):
+#        $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = "lld-link"
+#
+# [target.x86_64-pc-windows-msvc]
+# linker = "lld-link"
+# rustflags = ["-C", "link-arg=/THREADS:8"]

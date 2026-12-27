@@ -1,0 +1,21 @@
+[package]
+name = "cocut-storyboard"
+description = "CoCut Storyboard — Infinite Storyboard, Fountain Script & Shot-List Pre-Production Studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cocut-mods = { workspace = true }
+egui = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[[test]]
+name = "storyboard_tests"
+path = "tests/storyboard_tests.rs"

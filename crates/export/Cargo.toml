@@ -1,0 +1,43 @@
+[package]
+name = "cocut-export"
+description = "Export pipeline: parallel render → encode → mux, presets, progress/cancel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-audio = { workspace = true }
+craft-jpeg = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-exr = { workspace = true }
+craft-png = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-tga = { workspace = true }
+craft-tiff = { workspace = true, features = ["plain-rgba16"] }
+craft-dpx = { workspace = true }
+craft-video = { workspace = true }
+cocut-time = { workspace = true }
+cocut-frame = { workspace = true }
+cocut-color = { workspace = true }
+cocut-media = { workspace = true }
+craft-media = { workspace = true, features = ["mxf", "matroska"] }
+cocut-codecs = { workspace = true }
+cocut-project = { workspace = true }
+cocut-render = { workspace = true }
+cocut-audio-dsp = { workspace = true }
+cocut-geom = { workspace = true }
+cocut-text = { workspace = true }
+cocut-isobmff = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+rayon = { workspace = true }
+log = { workspace = true }
+web-time = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "tiff", "bmp"] }
+
+[dev-dependencies]
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+cocut-testkit = { workspace = true }

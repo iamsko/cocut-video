@@ -1,0 +1,34 @@
+[package]
+name = "cocut-gpu"
+description = "wgpu compositor: YUV/RGB layer sampling, linear-light premultiplied compositing in WGSL"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cocut-color = { workspace = true }
+cocut-frame = { workspace = true }
+cocut-geom = { workspace = true }
+cocut-project = { workspace = true }
+cocut-render = { workspace = true }
+cocut-time = { workspace = true }
+wgpu = { version = "30", default-features = false, features = ["wgsl"] }
+bytemuck = "1"
+log = { workspace = true }
+pollster = "1"
+rayon = { workspace = true }
+
+[dev-dependencies]
+# The HLG → SDR reference values the shader is checked against.
+craft-color-transform = { workspace = true }
+pollster = "1"
+tempfile = "3"
+cocut-export = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["png"] }
+wgpu = { version = "30", features = ["wgsl", "metal", "vulkan", "dx12", "gles"] }
+cocut-media = { workspace = true }
+cocut-time = { workspace = true }
